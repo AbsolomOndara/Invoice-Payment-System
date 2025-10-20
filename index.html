@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice & Payment System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <h1><i class="fas fa-file-invoice-dollar"></i> InvoicePay</h1>
+                <p>Manage invoices and receive payments</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <div class="login-footer">
+                <p>Default login: absolomjayson46@gmail.com / @AbsolomOndara@2321</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="screen">
+        <header class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-file-invoice-dollar"></i> InvoicePay</h1>
+            </div>
+            <div class="header-right">
+                <span id="user-email">absolomjayson46@gmail.com</span>
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-section="dashboard-home">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a href="#" class="nav-item" data-section="create-invoice">
+                        <i class="fas fa-plus-circle"></i> Create Invoice
+                    </a>
+                    <a href="#" class="nav-item" data-section="active-invoices">
+                        <i class="fas fa-file-alt"></i> Active Invoices
+                    </a>
+                    <a href="#" class="nav-item" data-section="previous-invoices">
+                        <i class="fas fa-history"></i> Previous Invoices
+                    </a>
+                    <a href="#" class="nav-item" data-section="wallet">
+                        <i class="fas fa-wallet"></i> Wallet
+                    </a>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <!-- Dashboard Home -->
+                <section id="dashboard-home" class="content-section active">
+                    <div class="section-header">
+                        <h2>Dashboard Overview</h2>
+                    </div>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Wallet Balance</h3>
+                                <p class="stat-amount">KES <span id="wallet-balance">0.00</span></p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Active Invoices</h3>
+                                <p class="stat-amount"><span id="active-invoices-count">0</span></p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Paid Invoices</h3>
+                                <p class="stat-amount"><span id="paid-invoices-count">0</span></p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Revenue</h3>
+                                <p class="stat-amount">KES <span id="total-revenue">0.00</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div id="recent-activity-list" class="activity-list">
+                            <!-- Recent activity will be populated here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Create Invoice -->
+                <section id="create-invoice" class="content-section">
+                    <div class="section-header">
+                        <h2>Create New Invoice</h2>
+                    </div>
+                    <form id="invoice-form" class="invoice-form">
+                        <div class="form-group">
+                            <label for="client-name">Client Name</label>
+                            <input type="text" id="client-name" required>
+                        </div>
+                        
+                        <div class="orders-container">
+                            <h3>Order Details</h3>
+                            <div class="order-item">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="order-title">Order Title</label>
+                                        <input type="text" class="order-title" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="date-assigned">Date Assigned</label>
+                                        <input type="date" class="date-assigned" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="pages">Pages</label>
+                                        <input type="number" class="pages" min="1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="amount">Amount (KES)</label>
+                                        <input type="number" class="amount" min="0" step="0.01" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" id="add-order" class="btn-secondary">
+                            <i class="fas fa-plus"></i> Add Another Order
+                        </button>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Create Invoice</button>
+                            <button type="reset" class="btn-secondary">Reset Form</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Active Invoices -->
+                <section id="active-invoices" class="content-section">
+                    <div class="section-header">
+                        <h2>Active Invoices</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="active-invoices-table" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Client Name</th>
+                                    <th>Date Created</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Active invoices will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Previous Invoices -->
+                <section id="previous-invoices" class="content-section">
+                    <div class="section-header">
+                        <h2>Previous Invoices</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="previous-invoices-table" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Client Name</th>
+                                    <th>Date Created</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Previous invoices will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Wallet -->
+                <section id="wallet" class="content-section">
+                    <div class="section-header">
+                        <h2>Wallet</h2>
+                    </div>
+                    <div class="wallet-overview">
+                        <div class="wallet-balance-card">
+                            <h3>Current Balance</h3>
+                            <p class="balance-amount">KES <span id="current-balance">0.00</span></p>
+                        </div>
+                        <div class="wallet-actions">
+                            <button id="withdraw-btn" class="btn-primary" disabled>
+                                <i class="fas fa-money-bill-wave"></i> Withdraw Funds
+                            </button>
+                            <p id="withdraw-info" class="info-text">Withdrawals are only available on the 5th and 20th of each month</p>
+                        </div>
+                    </div>
+                    
+                    <div class="transaction-history">
+                        <h3>Transaction History</h3>
+                        <div class="table-container">
+                            <table id="transactions-table" class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Amount</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Transactions will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Invoice Detail Modal -->
+    <div id="invoice-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Invoice Details</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="invoice-details">
+                    <!-- Invoice details will be populated here -->
+                </div>
+                <div class="modal-actions">
+                    <button id="edit-invoice-btn" class="btn-secondary">Edit Invoice</button>
+                    <button id="mark-submitted-btn" class="btn-primary">Mark as Submitted</button>
+                    <button id="mark-paid-btn" class="btn-success">Mark as Paid</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdrawal Modal -->
+    <div id="withdraw-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Withdraw Funds</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="withdraw-form">
+                    <div class="form-group">
+                        <label for="withdraw-amount">Amount (KES)</label>
+                        <input type="number" id="withdraw-amount" min="1" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="withdraw-phone">Phone Number</label>
+                        <select id="withdraw-phone">
+                            <option value="0724662792">0724662792</option>
+                            <option value="0112293409">0112293409</option>
+                            <option value="other">Other Number</option>
+                        </select>
+                    </div>
+                    <div id="other-phone-container" class="form-group hidden">
+                        <label for="other-phone">Enter Phone Number</label>
+                        <input type="text" id="other-phone">
+                    </div>
+                    <div id="password-container" class="form-group hidden">
+                        <label for="withdraw-password">Password</label>
+                        <input type="password" id="withdraw-password" placeholder="Enter your password">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Withdraw</button>
+                        <button type="button" class="btn-secondary cancel-withdraw">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Invoice Modal -->
+    <div id="edit-invoice-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Invoice</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="edit-invoice-form">
+                    <div class="form-group">
+                        <label for="edit-client-name">Client Name</label>
+                        <input type="text" id="edit-client-name" required>
+                    </div>
+                    
+                    <div id="edit-orders-container" class="orders-container">
+                        <h3>Order Details</h3>
+                        <!-- Order items will be populated here -->
+                    </div>
+                    
+                    <button type="button" id="add-edit-order" class="btn-secondary">
+                        <i class="fas fa-plus"></i> Add Another Order
+                    </button>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                        <button type="button" class="btn-secondary cancel-edit">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification hidden">
+        <span id="notification-text"></span>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/invoices.js"></script>
+    <script src="js/wallet.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
